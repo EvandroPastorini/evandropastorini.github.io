@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Batalha no Qual é o Filme?</title>
+<!-- Destino do QR Code da batalha. Quem tem o jogo nem vê esta página: o Android abre o app direto (assetlinks.json).
+     Quem não tem é levado para a Google Play; se o navegador não deixar ir sozinho, os botões fazem o mesmo. -->
+<meta property="og:title" content="Te desafiaram no Qual é o Filme? 🎬">
+<meta property="og:description" content="Vocês dois, os mesmos 5 filmes, ao mesmo tempo. Quem manja mais?">
+<meta property="og:image" content="https://evandropastorini.github.io/capa.png">
+<link rel="icon" href="../icone.png">
+<link href="https://fonts.googleapis.com/css2?family=Righteous&family=VT323&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body { color: #F4F1DE; font: 17px/1.5 "DM Sans", system-ui, sans-serif; text-align: center;
+    background: radial-gradient(ellipse 120% 70% at 50% 30%, #6a1717 0%, #2a0909 55%, #0c0606 100%) fixed; min-height: 100vh; }
+  .faixa { height: 16px; background: repeating-linear-gradient(90deg, #121212 0 16px, #F4F1DE 16px 32px); opacity: .85; }
+  main { max-width: 440px; margin: 0 auto; padding: 36px 22px 40px; }
+  .icone { width: 128px; height: 128px; border-radius: 30px; box-shadow: 0 0 0 4px #d9a441, 0 0 40px rgba(252,191,73,.45); }
+  .topo { margin-top: 26px; font: 22px/1 VT323, monospace; letter-spacing: 4px; color: #d9a441; }
+  h1 { font: 400 46px/1 Righteous, sans-serif; margin: 8px 0 12px; color: #FFF4D6;
+    text-shadow: 0 0 10px rgba(255,214,120,.7), 0 0 28px rgba(255,170,60,.45), 0 3px 0 #000; }
+  .sub { margin: 0 0 28px; color: #e9e4cf; }
+  .sub b { color: #FCBF49; }
+  .botao { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; min-height: 70px; padding: 12px 20px;
+    border-radius: 16px; text-decoration: none; color: #fff; background: #0c0606; border: 2.5px solid #F4F1DE; box-shadow: 0 6px 0 rgba(0,0,0,.6); }
+  .botao + .botao { margin-top: 14px; }
+  .botao:active { transform: translateY(3px); box-shadow: 0 3px 0 rgba(0,0,0,.6); }
+  .botao svg { width: 34px; height: 34px; flex: none; }
+  .botao span { text-align: left; line-height: 1.1; }
+  .botao small { display: block; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; opacity: .8; }
+  .botao strong { display: block; font: 400 26px/1.1 Righteous, sans-serif; }
+  .botao.play { border-color: #FCBF49; box-shadow: 0 6px 0 #8a6420, 0 0 24px rgba(252,191,73,.35); }
+  .botao.breve { opacity: .5; cursor: default; border-style: dashed; pointer-events: none; }
+  .breve-tag { margin-left: auto; font: 18px/1 VT323, monospace; letter-spacing: 2px; color: #0c0606; background: #FCBF49; padding: 5px 8px 3px; border-radius: 6px; }
+  .aviso { margin: 20px 0 0; font-size: 15px; color: #c9c4b0; min-height: 1.5em; }
+  .aviso b { color: #FCBF49; }
+  .rodape { margin-top: 34px; font-size: 13px; color: #8f8a78; }
+  .rodape a { color: #c9c4b0; }
+  .codigo { font: 60px/1 VT323, monospace; letter-spacing: 10px; padding-left: 10px; color: #FCBF49; margin: 4px 0 22px; }
+  .passo { margin: 22px 0 0; font-size: 15px; color: #c9c4b0; }
+</style></head>
+<body>
+<div class="faixa"></div>
+<main>
+  <img class="icone" src="../icone.png" alt="Ícone do Qual é o Filme?">
+  <div class="topo">► BATALHA</div>
+  <h1>Te desafiaram!</h1>
+  <p class="sub">Vocês dois, os mesmos 5 filmes, ao mesmo tempo.</p>
+  <div id="sala" hidden><div class="topo" style="margin:0">CÓDIGO DA SALA</div><div class="codigo" id="codigo"></div></div>
+  <div id="android">
+    <a class="botao" id="abrir" href="#" hidden><span><small>Já tenho o jogo</small><strong>Entrar na sala</strong></span></a>
+    <a class="botao play" id="btnPlay" href="https://play.google.com/store/apps/details?id=br.com.qualeofilme.app">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v17l9-8.5z" fill="#2EC4B6"/><path d="M4 3.5l12.2 6.9L13 12z" fill="#FCBF49"/><path d="M4 20.5l12.2-6.9L13 12z" fill="#E63946"/><path d="M16.2 10.4 20 12.5l-3.8 2.1L13 12z" fill="#F77F00"/></svg>
+    <span><small>Disponível no</small><strong>Google Play</strong></span>
+  </a>
+    <p class="passo">Acabou de instalar? Aponte a câmera para o QR Code de novo, ou abra o jogo, toque em <b>Batalha</b> e digite o código.</p>
+  </div>
+  <p class="aviso" id="ios" hidden><b>No iPhone ainda não dá.</b> Por enquanto o jogo é só para Android.</p>
+</main>
+<script>
+  const c = (new URLSearchParams(location.search).get("s") || "").toUpperCase(), LOJA = "https://play.google.com/store/apps/details?id=br.com.qualeofilme.app";
+  const android = /Android/i.test(navigator.userAgent), $ = id => document.getElementById(id);
+  if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) { $("ios").hidden = false; $("android").hidden = true; }
+  if (/^[A-HJ-NP-Z2-9]{6}$/.test(c)) {
+    $("codigo").textContent = c; $("sala").hidden = false;
+    if (android) {
+      const ir = `intent://batalha/${c}#Intent;scheme=qef;package=br.com.qualeofilme.app;S.browser_fallback_url=${encodeURIComponent(LOJA)};end`;
+      $("abrir").href = ir; $("abrir").hidden = false;
+      // Uma tentativa só: ao voltar da loja para esta página, ela fica parada mostrando o código.
+      if (!sessionStorage.getItem(c)) { sessionStorage.setItem(c, 1); setTimeout(() => { location.href = ir; }, 700); }
+    }
+  }
+</script>
+</body></html>

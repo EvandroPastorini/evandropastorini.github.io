@@ -5,12 +5,12 @@
 <link rel="stylesheet" href="estilo.css"><link rel="icon" href="icone.png"></head>
 <body><div class="faixa"></div><main>
 <h1>Política de privacidade · Qual é o <b>Filme?</b></h1>
-<p class="muted">Última atualização: 20 de dezembro de 2026</p>
+<p class="muted">Última atualização: 28 de dezembro de 2026</p>
 
 <p>Esta política explica como o aplicativo <b>Qual é o Filme?</b> (pacote <code>br.com.qualeofilme.app</code>), desenvolvido por Evandro Pastorini, trata as informações de quem joga.</p>
 
 <h2>Dados que nós coletamos</h2>
-<p>O app não tem cadastro, login nem servidor próprio, e não pede seu nome, e-mail ou telefone. O seu progresso (fases, estrelas, selos, recorde e coleção de filmes) fica salvo somente no seu aparelho e é apagado quando você desinstala o app ou limpa os dados dele.</p>
+<p>O app não tem cadastro, login nem servidor próprio, e não pede seu nome, e-mail ou telefone. A única coisa que você escreve sobre si é o apelido do modo Batalha, se quiser jogar (veja abaixo). O seu progresso (fases, estrelas, selos, recorde e coleção de filmes) fica salvo somente no seu aparelho e é apagado quando você desinstala o app ou limpa os dados dele.</p>
 
 <h2>Estatísticas de uso e falhas (Google Firebase)</h2>
 <p>Para entender como o jogo é usado e corrigir problemas, o app usa o Firebase Analytics e o Firebase Crashlytics, serviços do Google. Eles recebem, sem identificar você pelo nome:</p>
@@ -25,6 +25,10 @@
 <h2>Notificações (Firebase Cloud Messaging)</h2>
 <p>O app pode enviar notificações sobre eventos especiais, selos exclusivos e novidades da locadora. Elas só são ativadas se você aceitar o pedido de permissão dentro do jogo. Para isso o app usa o Firebase Cloud Messaging, serviço do Google, que gera um <b>identificador de notificação</b> (token) para o app no seu aparelho. Esse identificador serve só para entregar as notificações, que são as mesmas para todos os jogadores: não enviamos mensagens individuais nem usamos o identificador para outros fins.</p>
 <p>Você pode desligar as notificações a qualquer momento em <b>Configurações do Android → Apps → Qual é o Filme? → Notificações</b> (o caminho pode variar conforme o aparelho).</p>
+
+<h2>Batalha com um amigo (Firebase Realtime Database)</h2>
+<p>O modo Batalha é opcional e precisa de internet. Ao criar ou entrar numa sala, o jogo envia ao servidor do Google Firebase o <b>apelido</b> que você escreveu, um código aleatório daquela partida e os seus pontos, para mostrar ao seu amigo. Não é preciso criar conta. Prefira um apelido que não revele seu nome completo.</p>
+<p>Só quem tem o código da sala consegue ver esses dados. A sala é apagada quando os dois jogadores saem; se o jogo for fechado de repente, ela pode ficar guardada até quem a criou abrir uma nova sala.</p>
 
 <h2>Anúncios (Google AdMob)</h2>
 <p>O app exibe anúncios do <b>Google AdMob</b>, um serviço do Google. Para mostrar e medir os anúncios e evitar fraudes, o Google pode coletar automaticamente, pelo próprio SDK:</p>

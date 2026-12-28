@@ -1,0 +1,11 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "br.com.qualeofilme.app",
+    "sha256_cert_fingerprints": [
+      "0E:7D:1B:3E:F2:86:4F:35:67:6B:C5:1D:A8:54:72:2A:86:C1:3A:63:C9:6E:15:63:61:C3:19:98:BE:AA:0C:52",
+      "40:8E:58:B9:D6:99:2D:4A:88:77:32:FA:0A:DD:0B:20:09:D3:AB:28:9A:56:8C:95:FB:B1:8A:9A:0C:80:54:FA"
+    ]
+  }
+}]
