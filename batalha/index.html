@@ -4,7 +4,8 @@
 <meta name="robots" content="noindex">
 <title>Batalha no Qual é o Filme?</title>
 <!-- Destino do QR Code da batalha. Quem tem o jogo nem vê esta página: o Android abre o app direto (assetlinks.json).
-     Quem não tem é levado para a Google Play; se o navegador não deixar ir sozinho, os botões fazem o mesmo. -->
+     Quem não tem passa por aqui sem parar: tenta o jogo e, se ele não abrir, vai para a Google Play.
+     Os botões e o código só aparecem para quem volta da loja (ou abre o convite fora do Android). -->
 <meta property="og:title" content="Te desafiaram no Qual é o Filme? 🎬">
 <meta property="og:description" content="Vocês dois, os mesmos 5 filmes, ao mesmo tempo. Quem manja mais?">
 <meta property="og:image" content="https://evandropastorini.github.io/capa.png">
@@ -40,11 +41,14 @@
   .rodape a { color: #c9c4b0; }
   .codigo { font: 60px/1 VT323, monospace; letter-spacing: 10px; padding-left: 10px; color: #FCBF49; margin: 4px 0 22px; }
   .passo { margin: 22px 0 0; font-size: 15px; color: #c9c4b0; }
+  .indo main > :not(.icone):not(#indo) { display: none; } .indo main { padding-top: 30vh; }
+  #indo { display: none; margin-top: 26px; font: 24px/1.2 VT323, monospace; letter-spacing: 2px; color: #d9a441; } .indo #indo { display: block; }
 </style></head>
 <body>
 <div class="faixa"></div>
 <main>
   <img class="icone" src="../icone.png" alt="Ícone do Qual é o Filme?">
+  <p id="indo">► REBOBINANDO A FITA…</p>
   <div class="topo">► BATALHA</div>
   <h1>Te desafiaram!</h1>
   <p class="sub">Vocês dois, os mesmos 5 filmes, ao mesmo tempo.</p>
@@ -68,8 +72,17 @@
     if (android) {
       const ir = `intent://batalha/${c}#Intent;scheme=qef;package=br.com.qualeofilme.app;S.browser_fallback_url=${encodeURIComponent(LOJA)};end`;
       $("abrir").href = ir; $("abrir").hidden = false;
-      // Uma tentativa só: ao voltar da loja para esta página, ela fica parada mostrando o código.
-      if (!sessionStorage.getItem(c)) { sessionStorage.setItem(c, 1); setTimeout(() => { location.href = ir; }, 700); }
+      // Uma vez por sala: ao voltar da loja, a página fica parada mostrando o código.
+      let jaFoi = false; try { jaFoi = !!sessionStorage.getItem(c); sessionStorage.setItem(c, 1); } catch {}
+      if (!jaFoi) {
+        const corpo = document.body, parar = () => { clearTimeout(loja); corpo.classList.remove("indo"); };
+        corpo.classList.add("indo");
+        // O jogo abriu (a página saiu da frente)? Então não vai para a loja.
+        const loja = setTimeout(() => { if (!document.hidden) location.href = LOJA; }, 1500);
+        document.addEventListener("visibilitychange", () => { if (document.hidden) parar(); });
+        addEventListener("pagehide", parar); setTimeout(() => corpo.classList.remove("indo"), 6000);
+        location.href = ir;
+      }
     }
   }
 </script>
